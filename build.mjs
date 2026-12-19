@@ -43,7 +43,7 @@ function readPages() {
         description: `${item.label} - Vibrol.`,
         body: `<section class="section placeholder"><div class="container section-head">
 <h1>${esc(item.label)}</h1><p>This page is being rebuilt for the test version.</p>
-<p><a class="link-arrow" href="{{base}}/">Back to home</a></p></div></section>`,
+<p><a class="text-link" href="{{base}}/">Back to home</a></p></div></section>`,
       };
     }
   }
@@ -221,7 +221,7 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), llms(pages));
 fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
 fs.writeFileSync(path.join(OUT, "404.html"), page({
   slug: "404", title: "Page not found", description: "Page not found.", noindex: true,
-  body: `<section class="section placeholder"><div class="container section-head"><h1>Page not found</h1><p>The page you were looking for does not exist.</p><p><a class="link-arrow" href="{{base}}/">Go to the home page</a></p></div></section>`,
+  body: `<section class="section placeholder"><div class="container section-head"><h1>Page not found</h1><p>The page you were looking for does not exist.</p><p><a class="text-link" href="{{base}}/">Go to the home page</a></p></div></section>`,
 }));
 
 console.log(`Built ${Object.keys(pages).length} pages to dist/ (BASE="${BASE}", TEST=${TEST})`);

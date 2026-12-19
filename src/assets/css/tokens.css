@@ -21,11 +21,18 @@
   --color-line:           #DDE2E8;             /* borders and dividers */
   --color-on-dark:        #FFFFFF;             /* text on blue */
   --color-on-dark-muted:  #B9C6D3;
+  --color-deep:           #001F3D;             /* darker blue for depth */
+
+  /* ---- Damping colour code (same as the explainer animations) ----------- */
+  --curve-none:  #E5483F;       /* red: no damper */
+  --curve-conv:  #F2C230;       /* yellow: conventional damper */
+  --curve-reki:  #6CC8F2;       /* light blue: ResonanceKiller */
 
   /* ---- Fonts ------------------------------------------------------------ */
   --font-heading: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-body:    "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
   --heading-weight: 700;
+  --heading-width: 118%;         /* Archivo width: 100% normal, up to 125% wide */
   --heading-case: uppercase;     /* H1 and H2: none | uppercase */
   --heading-tracking: -0.01em;   /* letter spacing for headings */
 

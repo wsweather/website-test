@@ -25,6 +25,8 @@
     { key: "--font-heading", label: "Heading font", type: "font" },
     { key: "--font-body", label: "Body font", type: "font" },
     { key: "--heading-weight", label: "Heading weight", type: "range", min: 400, max: 900, step: 50 },
+    { key: "--heading-width", label: "Heading width (Archivo %)", type: "range", min: 62, max: 125, step: 1, unit: "%" },
+    { key: "--curve-reki", label: "ResonanceKiller curve", type: "color" },
     { key: "--heading-case", label: "H1/H2 case", type: "select", options: ["uppercase", "none"] },
     { key: "--radius", label: "Corner radius (px)", type: "range", min: 0, max: 20, step: 1, unit: "px" },
   ];
