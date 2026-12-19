@@ -1,0 +1,59 @@
+/* ==========================================================================
+   VIBROL DESIGN SETTINGS
+   Every colour, font and size on the site comes from this file.
+   Change a value here and the whole site follows.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand colours ---------------------------------------------------- */
+  --vibrol-blue: #00305B;      /* Vibrol Blue */
+  --vibrol-red:  #AD0F0A;      /* Vibrol Red  */
+
+  /* ---- Colour roles (what each colour is used for) ---------------------- */
+  --color-primary:        var(--vibrol-blue);  /* hero, footer, headings */
+  --color-accent:         var(--vibrol-red);   /* buttons, rules, highlights */
+  --color-accent-hover:   #8A0C08;
+  --color-text:           #1B2530;             /* body text */
+  --color-text-muted:     #55606C;             /* secondary text */
+  --color-heading:        var(--vibrol-blue);
+  --color-bg:             #FFFFFF;             /* page background */
+  --color-bg-alt:         #F3F5F8;             /* alternating sections */
+  --color-line:           #DDE2E8;             /* borders and dividers */
+  --color-on-dark:        #FFFFFF;             /* text on blue */
+  --color-on-dark-muted:  #B9C6D3;
+
+  /* ---- Fonts ------------------------------------------------------------ */
+  --font-heading: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body:    "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --heading-weight: 700;
+  --heading-case: uppercase;     /* H1 and H2: none | uppercase */
+  --heading-tracking: -0.01em;   /* letter spacing for headings */
+
+  /* ---- Type sizes (grow smoothly from mobile to desktop) ---------------- */
+  --text-sm:   0.875rem;
+  --text-base: 1.0625rem;                            /* 17 px body */
+  --text-lg:   clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-h3:   clamp(1.2rem, 1.1rem + 0.4vw, 1.375rem);
+  --text-h2:   clamp(1.75rem, 1.45rem + 1.2vw, 2.5rem);
+  --text-h1:   clamp(2rem, 1.6rem + 2vw, 3.25rem);
+  --line-height: 1.6;
+  --line-height-tight: 1.15;
+
+  /* ---- Spacing (8 px scale) --------------------------------------------- */
+  --space-1: 0.5rem;   /*  8 px */
+  --space-2: 1rem;     /* 16 px */
+  --space-3: 1.5rem;   /* 24 px */
+  --space-4: 2rem;     /* 32 px */
+  --space-5: 3rem;     /* 48 px */
+  --space-6: 4rem;     /* 64 px */
+  --space-7: 6rem;     /* 96 px */
+  --section-space: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --container: 1400px;
+  --text-width: 68ch;            /* max line length for reading */
+  --radius: 6px;                 /* corner rounding: 0 = square */
+  --rule-width: 64px;            /* red line under H2 */
+  --rule-height: 4px;
+  --shadow: 0 1px 2px rgb(0 48 91 / 6%), 0 8px 24px rgb(0 48 91 / 8%);
+}

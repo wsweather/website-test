@@ -1,0 +1,29 @@
+{
+  "name": "Vibrol",
+  "legalName": "Vibrol Oy",
+  "url": "https://vibrol.fi",
+  "titleSuffix": " - Vibrol",
+  "phone": "+358 50 3748 384",
+  "email": "sales@vibrol.fi",
+  "address": {
+    "street": "Tuotantotie 4",
+    "postcode": "04300",
+    "city": "Tuusula",
+    "country": "Finland",
+    "countryCode": "FI"
+  },
+  "linkedin": "https://www.linkedin.com/company/vibrol-oy/",
+  "menu": [
+    { "label": "Home",       "slug": "" },
+    { "label": "Industries", "slug": "industries" },
+    { "label": "Products",   "slug": "products" },
+    { "label": "Services",   "slug": "services" },
+    { "label": "Standards",  "slug": "standards" },
+    { "label": "Research",   "slug": "research" },
+    { "label": "Contact",    "slug": "contact" }
+  ],
+  "footerLinks": [
+    { "label": "Brand and press kit", "slug": "brand-and-press" },
+    { "label": "Privacy policy",      "slug": "privacy" }
+  ]
+}
