@@ -31,9 +31,9 @@
   /* ---- Fonts ------------------------------------------------------------ */
   --font-heading: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-body:    "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
-  --heading-weight: 700;
+  --heading-weight: 600;
   --heading-width: 118%;         /* Archivo width: 100% normal, up to 125% wide */
-  --heading-case: uppercase;     /* H1 and H2: none | uppercase */
+  --heading-case: none;          /* H1 and H2: none | uppercase */
   --heading-tracking: -0.01em;   /* letter spacing for headings */
 
   /* ---- Type sizes (grow smoothly from mobile to desktop) ---------------- */
@@ -42,7 +42,7 @@
   --text-lg:   clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
   --text-h3:   clamp(1.2rem, 1.1rem + 0.4vw, 1.375rem);
   --text-h2:   clamp(1.75rem, 1.45rem + 1.2vw, 2.5rem);
-  --text-h1:   clamp(2rem, 1.6rem + 2vw, 3.25rem);
+  --text-h1:   clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
   --line-height: 1.6;
   --line-height-tight: 1.15;
 
@@ -59,7 +59,7 @@
   /* ---- Layout ----------------------------------------------------------- */
   --container: 1400px;
   --text-width: 68ch;            /* max line length for reading */
-  --radius: 6px;                 /* corner rounding: 0 = square */
+  --radius: 2px;                 /* corner rounding: 0 = square */
   --rule-width: 64px;            /* red line under H2 */
   --rule-height: 4px;
   --shadow: 0 1px 2px rgb(0 48 91 / 6%), 0 8px 24px rgb(0 48 91 / 8%);

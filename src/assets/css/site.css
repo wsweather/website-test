@@ -173,18 +173,22 @@ p { margin: 0 0 var(--space-2); text-wrap: pretty; }
   @keyframes draw { to { clip-path: inset(0 0 0 0); } }
 }
 
-/* ---- Facts band --------------------------------------------------------- */
+/* ---- Facts band: big figures, small labels ----------------------------- */
 .facts { background: var(--color-deep); color: var(--color-on-dark); }
 .facts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
-.facts li { padding: var(--space-3) var(--space-3) var(--space-3) 0; border-right: 1px solid rgb(255 255 255 / 14%); }
-.facts li + li { padding-left: var(--space-3); }
+.facts li { padding: var(--space-5) var(--space-4) var(--space-5) 0; border-right: 1px solid rgb(255 255 255 / 12%); }
+.facts li + li { padding-left: var(--space-4); }
 .facts li:last-child { border-right: 0; }
-.facts strong { display: block; font-family: var(--font-heading); font-stretch: var(--heading-width); font-size: 1.125rem; }
-.facts span { font-size: var(--text-sm); color: var(--color-on-dark-muted); }
-@media (max-width: 520px) { .facts strong { font-size: 1rem; } }
-@media (max-width: 800px) {
+.facts strong {
+  display: block; font-family: var(--font-heading); font-weight: 300; font-stretch: 100%;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); line-height: 1.1; letter-spacing: -0.02em;
+  margin-bottom: var(--space-2);
+}
+.facts span { display: block; font-size: var(--text-sm); color: var(--color-on-dark-muted); max-width: 26ch; }
+@media (max-width: 900px) {
   .facts ul { grid-template-columns: 1fr 1fr; }
-  .facts li, .facts li + li { padding: var(--space-2) var(--space-2) var(--space-2) 0; border-right: 0; border-bottom: 1px solid rgb(255 255 255 / 14%); }
+  .facts li, .facts li + li { padding: var(--space-4) var(--space-3) var(--space-4) 0; border-right: 0; border-bottom: 1px solid rgb(255 255 255 / 12%); }
+  .facts li:nth-child(even) { padding-left: var(--space-3); border-left: 1px solid rgb(255 255 255 / 12%); }
 }
 
 /* ---- Text link ---------------------------------------------------------- */
@@ -196,17 +200,22 @@ p { margin: 0 0 var(--space-2); text-wrap: pretty; }
 .text-link:hover { color: var(--color-accent); }
 .section-foot { margin-top: var(--space-5); }
 
-/* ---- Industries: image tiles ------------------------------------------- */
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5) var(--space-4); }
-@media (max-width: 900px) { .tiles { grid-template-columns: 1fr; max-width: 620px; } }
-.tile { position: relative; }
-.tile figure { margin: 0 0 var(--space-3); position: relative; border-radius: var(--radius); overflow: hidden; }
-.tile img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
-.tile figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 31 61 / 85%), transparent 55%); }
-.tile .tile-title { position: absolute; z-index: 1; left: var(--space-3); bottom: var(--space-3); right: var(--space-3); margin: 0; color: #fff; }
-.tile .tile-title a { color: inherit; text-decoration: none; }
-.tile .tile-title a::after { content: ""; position: absolute; inset: -400px -40px -40px; }
-.tile p { color: var(--color-text-muted); margin: 0; }
+/* ---- Industries: edge-to-edge photo tiles ----------------------------- */
+.section--flush-bottom { padding-bottom: 0; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: var(--space-5); }
+@media (max-width: 900px) { .tiles { grid-template-columns: 1fr; } }
+.tile { position: relative; overflow: hidden; color: #fff; min-height: clamp(380px, 34vw, 520px); display: flex; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.tile::before { content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to bottom, rgb(0 31 61 / 70%) 0%, rgb(0 31 61 / 10%) 40%, rgb(0 31 61 / 85%) 100%); }
+.tile + .tile { border-left: 1px solid rgb(255 255 255 / 20%); }
+.tile-inner { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-4); width: 100%; }
+.tile h3 { color: #fff; font-size: var(--text-h3); margin: 0; }
+.tile h3 a { color: inherit; text-decoration: none; }
+.tile h3 a::after { content: ""; position: absolute; inset: 0; z-index: 3; }
+.tile p { margin: 0; color: rgb(255 255 255 / 88%); font-size: .975rem; max-width: 40ch; }
+.tile:hover img { transform: scale(1.04); }
+.tile:focus-within { outline: 3px solid var(--color-accent); outline-offset: -3px; }
 
 /* ---- Products: alternating rows on blue -------------------------------- */
 .section--dark { background: var(--color-primary); color: var(--color-on-dark-muted); }
@@ -232,9 +241,18 @@ p { margin: 0 0 var(--space-2); text-wrap: pretty; }
 @media (max-width: 860px) { .services-head { grid-template-columns: 1fr; gap: var(--space-4); } }
 .columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
 @media (max-width: 860px) { .columns { grid-template-columns: 1fr; } }
-.columns li { border-top: var(--rule-height) solid var(--color-primary); padding-top: var(--space-3); }
+.columns li { padding-top: 0; }
 .columns img { border-radius: var(--radius); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; margin-bottom: var(--space-3); }
 .columns p { color: var(--color-text-muted); }
+
+/* ---- Help band (product selection) ------------------------------------ */
+.help-band { background: var(--color-accent); color: #fff; }
+.help-band .container { display: grid; grid-template-columns: 1fr auto; gap: var(--space-4); align-items: center; padding-block: var(--space-6); }
+.help-band h2 { color: #fff; margin-bottom: var(--space-1); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+.help-band p { margin: 0; max-width: 60ch; color: rgb(255 255 255 / 90%); font-size: var(--text-lg); }
+.btn--light { background: #fff; color: var(--color-accent); }
+.btn--light:hover { background: var(--color-primary); color: #fff; }
+@media (max-width: 760px) { .help-band .container { grid-template-columns: 1fr; } }
 
 /* ---- Partner logos ------------------------------------------------------- */
 .logos { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-4); list-style: none; margin: 0; padding: 0; }
