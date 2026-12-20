@@ -360,3 +360,5 @@ p { margin: 0 0 var(--space-2); text-wrap: pretty; }
 @media (max-width: 1000px) { .steps--4 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .steps--4 { grid-template-columns: 1fr; } }
 .card[id] { scroll-margin-top: 100px; }
+.split--top { align-items: start; }
+.split--top h2 { margin-bottom: var(--space-3); }
