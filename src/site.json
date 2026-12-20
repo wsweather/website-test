@@ -80,7 +80,21 @@
     },
     {
       "label": "Services",
-      "slug": "services"
+      "slug": "services",
+      "children": [
+        {
+          "label": "Troubleshooting",
+          "slug": "services/troubleshooting"
+        },
+        {
+          "label": "Measurements",
+          "slug": "services/measurements"
+        },
+        {
+          "label": "Testing",
+          "slug": "services/testing"
+        }
+      ]
     },
     {
       "label": "Standards",
