@@ -362,3 +362,59 @@ p { margin: 0 0 var(--space-2); text-wrap: pretty; }
 .card[id] { scroll-margin-top: 100px; }
 .split--top { align-items: start; }
 .split--top h2 { margin-bottom: var(--space-3); }
+
+/* ==========================================================================
+   RED STRIPE UNDER MAIN HEADINGS (from the original vibrol.fi design)
+   ========================================================================== */
+.hero h1::after,
+.section-head h2::after,
+.split--top > div > h2::after,
+.feature-light h2::after,
+.cta-panel h2::after {
+  content: ""; display: block;
+  width: var(--rule-width); height: var(--rule-height);
+  background: var(--color-accent);
+  margin-top: var(--space-2);
+}
+.hero h1 { margin-bottom: var(--space-3); }
+.hero h1::after { margin-top: var(--space-3); }
+.section-head h2, .split--top > div > h2 { margin-bottom: var(--space-3); }
+
+/* ==========================================================================
+   STANDARDS, RESEARCH, CONTACT
+   ========================================================================== */
+.panel { background: var(--color-panel); padding: var(--space-4); }
+.panel h3 { margin-bottom: var(--space-1); }
+.panel-foot { margin: var(--space-3) 0 0; }
+.checks--single { grid-template-columns: 1fr; gap: var(--space-1); }
+.prose-lead { font-size: 1.0625rem; max-width: 60ch; margin-bottom: var(--space-3); }
+.side-image { margin: 0; }
+.side-image img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.split--reverse > :first-child { order: 2; }
+@media (max-width: 860px) { .split--reverse > :first-child { order: 0; } }
+
+.research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+@media (max-width: 860px) { .research-grid { grid-template-columns: 1fr; } }
+.research-card { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-3); background: var(--color-panel); padding: var(--space-3); align-items: start; }
+.research-card:not(:has(.research-thumb)) { grid-template-columns: 1fr; border-left: var(--rule-height) solid var(--color-primary); }
+.research-thumb { width: 120px; height: 120px; object-fit: cover; }
+.research-card h3 { margin-bottom: .15em; }
+.research-sub { font-family: var(--font-heading); font-weight: 500; color: var(--color-text-muted); margin-bottom: var(--space-1); }
+.research-card p:not(.research-sub) { font-size: .95rem; }
+@media (max-width: 480px) { .research-card { grid-template-columns: 1fr; } }
+
+.spec--list tbody td { vertical-align: top; }
+.spec--list tbody td:first-child { font-weight: 600; color: var(--color-heading); white-space: nowrap; }
+.spec--list tbody tr:nth-child(even) td { background: rgb(0 48 91 / 3%); }
+
+.contact-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--color-primary); color: #fff; }
+.contact-strip li { padding: var(--space-3); border-right: 1px solid rgb(255 255 255 / 15%); font-weight: 500; }
+.contact-strip li:last-child { border-right: 0; }
+.contact-strip span { display: block; font-size: var(--text-sm); color: var(--color-on-dark-muted); font-weight: 400; margin-bottom: .2em; }
+.contact-strip a { color: #fff; text-decoration: none; font-family: var(--font-heading); font-weight: 600; }
+.contact-strip a:hover { text-decoration: underline; }
+@media (max-width: 860px) { .contact-strip { grid-template-columns: 1fr 1fr; } .contact-strip li:nth-child(2) { border-right: 0; } .contact-strip li:nth-child(-n+2) { border-bottom: 1px solid rgb(255 255 255 / 15%); } }
+@media (max-width: 480px) { .contact-strip { grid-template-columns: 1fr; } .contact-strip li { border-right: 0; border-bottom: 1px solid rgb(255 255 255 / 15%); } }
+
+.photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.photo-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
