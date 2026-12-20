@@ -43,7 +43,7 @@ function readPages() {
         description: `${item.label} - Vibrol.`,
         body: `<section class="section placeholder"><div class="container section-head">
 <h1>${esc(item.label)}</h1><p>This page is being rebuilt for the test version.</p>
-<p><a class="text-link" href="{{base}}/">Back to home</a></p></div></section>`,
+<p><a class="read-more" href="{{base}}/">Back to home</a></p></div></section>`,
       };
     }
   }
@@ -58,15 +58,22 @@ const menuHtml = (current) =>
 
 function header(current) {
   return `<header class="site-header">
-  <div class="container">
-    <a class="logo" href="${href("")}" aria-label="Vibrol home">
-      <img src="${BASE}/assets/img/brand/vibrol-logo.svg" alt="Vibrol - Vibration in Control" width="150" height="46">
-    </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="nav" id="site-nav" aria-label="Main">
+  <div class="brand-bar">
+    <div class="container">
+      <a class="logo" href="${href("")}" aria-label="Vibrol home">
+        <img src="${BASE}/assets/img/brand/vibrol-logo-white.svg" alt="Vibrol - Vibration in Control" width="132" height="40">
+      </a>
+      <div class="contact-links">
+        <a class="email" href="mailto:${site.email}">${esc(site.email)}</a>
+        <a class="call" href="${telHref(site.phone)}">${esc(site.phone)}</a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </div>
+  <div class="menu-bar" id="site-nav">
+    <nav class="nav container" aria-label="Main">
       <ul>
         ${menuHtml(current)}
-        <li><a class="nav-phone" href="${telHref(site.phone)}">${esc(site.phone)}</a></li>
       </ul>
     </nav>
   </div>
@@ -79,7 +86,7 @@ function footer() {
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a class="footer-logo" href="${href("")}"><img src="${BASE}/assets/img/brand/vibrol-logo-white.svg" alt="Vibrol" width="160" height="49" loading="lazy"></a>
+        <a class="footer-logo" href="${href("")}"><img src="${BASE}/assets/img/brand/vibrol-logo.svg" alt="Vibrol" width="150" height="46" loading="lazy"></a>
         <p>Vibration, noise and shock control since 2015.</p>
         <ul>
           <li>Certified ISO 9001:2015</li>
@@ -221,7 +228,7 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), llms(pages));
 fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
 fs.writeFileSync(path.join(OUT, "404.html"), page({
   slug: "404", title: "Page not found", description: "Page not found.", noindex: true,
-  body: `<section class="section placeholder"><div class="container section-head"><h1>Page not found</h1><p>The page you were looking for does not exist.</p><p><a class="text-link" href="{{base}}/">Go to the home page</a></p></div></section>`,
+  body: `<section class="section placeholder"><div class="container section-head"><h1>Page not found</h1><p>The page you were looking for does not exist.</p><p><a class="read-more" href="{{base}}/">Go to the home page</a></p></div></section>`,
 }));
 
 console.log(`Built ${Object.keys(pages).length} pages to dist/ (BASE="${BASE}", TEST=${TEST})`);
