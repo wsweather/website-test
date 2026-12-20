@@ -16,10 +16,12 @@ Plain HTML and CSS, built by a small script with no dependencies.
 ## Adding a page
 
 1. Add `{ "label": "Name", "slug": "name" }` to the menu in `src/site.json`.
-2. Create `src/pages/name.html` starting with a settings block:
-   `<!--{ "title": "...", "description": "..." }-->`
+   For a dropdown item, add it to the parent's `children`, with a slug like `industries/name`.
+2. Create `src/pages/name.html` (or `src/pages/industries/name.html`) starting with a settings block:
+   `<!--{ "title": "...", "description": "...", "crumb": "Short name" }-->`
 
-A menu entry with no page file gets a placeholder page.
+A menu entry with no page file gets a placeholder page. Subpages get breadcrumbs automatically.
+Files in `src/static/` (such as `brochures/`) are copied to the site root.
 
 ## Build
 

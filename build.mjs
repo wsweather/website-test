@@ -25,18 +25,28 @@ const absUrl = (slug) => `${site.url}/${slug ? slug + "/" : ""}`;
 const telHref = (n) => "tel:" + n.replace(/[^\d+]/g, "");
 
 // ---- Read pages -------------------------------------------------------------
+function walk(dir, base = "") {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
+    d.isDirectory() ? walk(path.join(dir, d.name), base + d.name + "/") : d.name.endsWith(".html") ? [base + d.name] : []
+  );
+}
+
+function allMenuItems() {
+  return [...site.menu.flatMap((m) => [m, ...(m.children || [])]), ...site.footerLinks];
+}
+
 function readPages() {
   const dir = path.join(SRC, "pages");
   const pages = {};
-  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".html"))) {
+  for (const file of walk(dir)) {
     const raw = fs.readFileSync(path.join(dir, file), "utf8");
     const m = raw.match(/^\s*<!--\s*(\{[\s\S]*?\})\s*-->/);
     if (!m) throw new Error(`${file}: missing settings block at top`);
     const meta = JSON.parse(m[1]);
-    const slug = file === "index.html" ? "" : file.replace(/\.html$/, "");
+    const slug = file === "index.html" ? "" : file.replace(/(\/index)?\.html$/, "");
     pages[slug] = { ...meta, slug, body: raw.slice(m[0].length) };
   }
-  for (const item of [...site.menu, ...site.footerLinks]) {
+  for (const item of allMenuItems()) {
     if (!(item.slug in pages)) {
       pages[item.slug] = {
         slug: item.slug, title: item.label, placeholder: true,
@@ -50,32 +60,47 @@ function readPages() {
   return pages;
 }
 
+// Breadcrumb trail for nested pages, e.g. industries/marine-and-shipping
+function crumbs(p) {
+  if (!p.slug || !p.slug.includes("/")) return [];
+  const parts = p.slug.split("/");
+  const trail = [{ label: "Home", slug: "" }];
+  let acc = "";
+  for (let i = 0; i < parts.length; i++) {
+    acc = acc ? acc + "/" + parts[i] : parts[i];
+    const item = allMenuItems().find((m) => m.slug === acc);
+    trail.push({ label: i === parts.length - 1 ? (p.crumb || p.title) : (item ? item.label : parts[i]), slug: acc });
+  }
+  return trail;
+}
+
 // ---- Layout pieces ----------------------------------------------------------
-const menuHtml = (current) =>
-  site.menu.map((m) =>
-    `<li><a href="${href(m.slug)}"${m.slug === current ? ' aria-current="page"' : ""}>${esc(m.label)}</a></li>`
-  ).join("\n        ");
+const isCurrent = (m, current) => m.slug === current || (m.slug && current.startsWith(m.slug + "/"));
+
+function menuHtml(current) {
+  return site.menu.map((m) => {
+    const cur = isCurrent(m, current) ? ' aria-current="page"' : "";
+    if (!m.children) return `<li><a href="${href(m.slug)}"${cur}>${esc(m.label)}</a></li>`;
+    const sub = m.children.map((c) =>
+      `<li><a href="${href(c.slug)}"${c.slug === current ? ' aria-current="page"' : ""}>${esc(c.label)}</a></li>`).join("");
+    return `<li class="has-sub"><a href="${href(m.slug)}"${cur}>${esc(m.label)}</a>
+          <ul class="sub">${sub}</ul></li>`;
+  }).join("\n        ");
+}
 
 function header(current) {
   return `<header class="site-header">
-  <div class="brand-bar">
-    <div class="container">
-      <a class="logo" href="${href("")}" aria-label="Vibrol home">
-        <img src="${BASE}/assets/img/brand/vibrol-logo-white.svg" alt="Vibrol - Vibration in Control" width="132" height="40">
-      </a>
-      <div class="contact-links">
-        <a class="email" href="mailto:${site.email}">${esc(site.email)}</a>
-        <a class="call" href="${telHref(site.phone)}">${esc(site.phone)}</a>
-        <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      </div>
-    </div>
-  </div>
-  <div class="menu-bar" id="site-nav">
-    <nav class="nav container" aria-label="Main">
+  <div class="container header-bar">
+    <a class="logo" href="${href("")}" aria-label="Vibrol home">
+      <img src="${BASE}/assets/img/brand/vibrol-logo.svg" alt="Vibrol - Vibration in Control" width="150" height="46">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <ul>
         ${menuHtml(current)}
       </ul>
     </nav>
+    <a class="btn btn--emergency" href="${telHref(site.phone)}" title="Emergency line"><span class="visually-hidden">Emergency line </span>${esc(site.phone)}</a>
   </div>
 </header>`;
 }
@@ -155,6 +180,13 @@ function page(p) {
   const schema = [orgSchema()];
   if (p.slug === "") schema.push({ "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: `${site.url}/`, publisher: { "@id": `${site.url}/#organization` } });
   if (p.schema) schema.push(...[].concat(p.schema));
+  const trail = crumbs(p);
+  if (trail.length) schema.push({
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: trail.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, item: absUrl(c.slug) })),
+  });
+  const crumbHtml = trail.length ? `<nav class="crumbs container" aria-label="Breadcrumb"><ol>${trail.map((c, i) =>
+    i === trail.length - 1 ? `<li aria-current="page">${esc(c.label)}</li>` : `<li><a href="${href(c.slug)}">${esc(c.label)}</a></li>`).join("")}</ol></nav>` : "";
   const body = p.body.replaceAll("{{base}}", BASE);
   return `<!doctype html>
 <html lang="en">
@@ -186,6 +218,7 @@ ${p.image ? `<meta property="og:image" content="${site.url}${p.image}">` : ""}
 ${TEST ? '<div class="test-banner">Test version - not the live Vibrol website</div>' : ""}
 ${header(p.slug)}
 <main id="main">
+${crumbHtml}
 ${body.trim()}
 </main>
 ${footer()}
@@ -215,6 +248,7 @@ function llms(pages) {
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(SRC, "assets"), path.join(OUT, "assets"), { recursive: true });
+if (fs.existsSync(path.join(SRC, "static"))) fs.cpSync(path.join(SRC, "static"), OUT, { recursive: true });
 
 const pages = readPages();
 for (const p of Object.values(pages)) {

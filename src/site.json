@@ -14,16 +14,95 @@
   },
   "linkedin": "https://www.linkedin.com/company/vibrol-oy/",
   "menu": [
-    { "label": "Home",       "slug": "" },
-    { "label": "Industries", "slug": "industries" },
-    { "label": "Products",   "slug": "products" },
-    { "label": "Services",   "slug": "services" },
-    { "label": "Standards",  "slug": "standards" },
-    { "label": "Research",   "slug": "research" },
-    { "label": "Contact",    "slug": "contact" }
+    {
+      "label": "Home",
+      "slug": ""
+    },
+    {
+      "label": "Industries",
+      "slug": "industries",
+      "children": [
+        {
+          "label": "Aerospace systems",
+          "slug": "industries/aerospace-systems"
+        },
+        {
+          "label": "Complex structures",
+          "slug": "industries/complex-structures"
+        },
+        {
+          "label": "Defence industry",
+          "slug": "industries/defence-industry"
+        },
+        {
+          "label": "Energy production",
+          "slug": "industries/energy-production"
+        },
+        {
+          "label": "Industrial machines",
+          "slug": "industries/industrial-machines"
+        },
+        {
+          "label": "Process plants",
+          "slug": "industries/process-plants"
+        },
+        {
+          "label": "Marine and shipping",
+          "slug": "industries/marine-and-shipping"
+        },
+        {
+          "label": "Offshore solutions",
+          "slug": "industries/offshore-solutions"
+        },
+        {
+          "label": "Transportation",
+          "slug": "industries/transportation"
+        }
+      ]
+    },
+    {
+      "label": "Products",
+      "slug": "products",
+      "children": [
+        {
+          "label": "ResonanceKiller mass damper",
+          "slug": "products/resonancekiller"
+        },
+        {
+          "label": "Wire rope isolators",
+          "slug": "products/wire-rope-isolators"
+        },
+        {
+          "label": "Elastomeric isolators",
+          "slug": "products/elastomeric-isolators"
+        }
+      ]
+    },
+    {
+      "label": "Services",
+      "slug": "services"
+    },
+    {
+      "label": "Standards",
+      "slug": "standards"
+    },
+    {
+      "label": "Research",
+      "slug": "research"
+    },
+    {
+      "label": "Contact",
+      "slug": "contact"
+    }
   ],
   "footerLinks": [
-    { "label": "Brand and press kit", "slug": "brand-and-press" },
-    { "label": "Privacy policy",      "slug": "privacy" }
+    {
+      "label": "Brand and press kit",
+      "slug": "brand-and-press"
+    },
+    {
+      "label": "Privacy policy",
+      "slug": "privacy"
+    }
   ]
 }
