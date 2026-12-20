@@ -31,3 +31,20 @@ document.querySelectorAll("[data-graphs]").forEach((box) => {
     });
   });
 });
+
+// Wire rope isolator collection filter
+document.querySelectorAll("[data-iso-filter]").forEach((bar) => {
+  const grid = bar.parentElement.querySelector("[data-iso-grid]");
+  const count = bar.parentElement.querySelector("[data-iso-count]");
+  bar.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-filter]");
+    if (!btn) return;
+    bar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === btn));
+    let n = 0;
+    grid.querySelectorAll(".iso-card").forEach((c) => {
+      const show = btn.dataset.filter === "all" || c.dataset.wire === btn.dataset.filter;
+      c.hidden = !show; if (show) n++;
+    });
+    count.textContent = n;
+  });
+});

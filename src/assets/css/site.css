@@ -418,3 +418,32 @@ p { margin: 0 0 var(--space-2); text-wrap: pretty; }
 
 .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
 .photo-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* ---- Wire rope isolator range ------------------------------------------- */
+.figures--light { background: var(--color-panel); color: var(--color-text); margin-bottom: var(--space-5); }
+.figures--light li { border-right-color: var(--color-line); }
+.figures--light strong { color: var(--color-primary); }
+.figures--light span { color: var(--color-text-muted); }
+@media (max-width: 760px) { .figures--light li:nth-child(-n+2) { border-bottom-color: var(--color-line); } }
+.lineup { margin: 0; overflow-x: auto; }
+.lineup img { width: 100%; min-width: 640px; height: auto; }
+.lineup figcaption { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-1); }
+
+.iso-filter { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-bottom: var(--space-2); }
+.iso-filter button {
+  font: 600 .9rem var(--font-heading); padding: .55em 1em; min-height: 40px; cursor: pointer;
+  background: #fff; color: var(--color-primary); border: 1px solid var(--color-primary); border-radius: var(--radius);
+}
+.iso-filter button:hover { background: var(--color-panel); }
+.iso-filter button[aria-pressed="true"] { background: var(--color-primary); color: #fff; }
+.iso-count { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-3); }
+.iso-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--space-3); }
+.iso-card { background: var(--color-panel); display: flex; flex-direction: column; }
+.iso-card[hidden] { display: none; }
+.iso-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.iso-body { padding: var(--space-2) var(--space-2) var(--space-3); }
+.iso-body h3 { font-size: 1.05rem; margin-bottom: var(--space-1); }
+.iso-body dl { margin: 0; display: grid; gap: .2em; font-size: .9rem; }
+.iso-body dl div { display: flex; justify-content: space-between; border-top: 1px solid var(--color-line); padding-top: .25em; }
+.iso-body dt { color: var(--color-text-muted); }
+.iso-body dd { margin: 0; font-weight: 600; color: var(--color-heading); }
