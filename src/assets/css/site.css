@@ -450,3 +450,8 @@ p { margin: 0 0 var(--space-2); text-wrap: pretty; }
 .people--wide { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 1000px) { .people--wide { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .people--wide { grid-template-columns: 1fr; } }
+.logos-band { padding-block: var(--space-5); }
+.logos-band + .site-footer, main > .logos-band:last-child { margin-bottom: 0; }
+.logos-band { padding-block: var(--space-5); }
+main:has(> .logos-band:last-child) + .site-footer { margin-top: 0; }
+.logos-band .logos { gap: var(--space-3) var(--space-4); }
