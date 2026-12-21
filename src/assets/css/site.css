@@ -677,3 +677,4 @@ main .crumbs + section.hero { padding-top: 0; }
 /* ---- ResonanceKiller logo banner ---------------------------------------- */
 .section--tight { padding-block: 0; }
 .reki-banner { display: block; width: 100%; height: auto; }
+.reki-mark { display: block; width: min(100%, 420px); height: auto; margin: 0 0 var(--space-4); }
