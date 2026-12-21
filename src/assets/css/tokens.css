@@ -16,23 +16,26 @@
   --color-text:           #1B2530;             /* body text */
   --color-text-muted:     #55606C;             /* secondary text */
   --color-heading:        var(--vibrol-blue);
-  --color-bg:             #FFFFFF;             /* page background */
-  --color-bg-alt:         #F3F5F8;             /* alternating sections */
-  --color-panel:          #EDF0F3;             /* grey card and hero panels */
-  --color-line:           #DDE2E8;             /* borders and dividers */
+  --color-bg:             #F7F8FA;             /* page background (off-white) */
+  --color-surface:        #FFFFFF;             /* cells and cards */
+  --color-dot:            #D3DAE3;             /* dot grid in the margins */
+  --color-bg-alt:         #F7F8FA;             /* alternating sections */
+  --color-panel:          #FFFFFF;             /* grey card and hero panels */
+  --color-line:           #E1E5EB;             /* borders and dividers */
+  --color-line-strong:    #C4CCD6;             /* corner markers */
   --color-on-dark:        #FFFFFF;             /* text on blue */
   --color-on-dark-muted:  #B9C6D3;
   --color-deep:           #001F3D;             /* darker blue for depth */
 
   /* ---- Damping colour code (same as the explainer animations) ----------- */
   --curve-none:  #E5483F;       /* red: no damper */
-  --curve-conv:  #F2C230;       /* yellow: conventional damper */
-  --curve-reki:  #6CC8F2;       /* light blue: ResonanceKiller */
+  --curve-conv:  #E0A800;       /* yellow: conventional damper */
+  --curve-reki:  #1E9AD6;       /* light blue: ResonanceKiller */
 
   /* ---- Fonts ------------------------------------------------------------ */
   --font-heading: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-body:    "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
-  --heading-weight: 700;
+  --heading-weight: 500;
   --heading-width: 100%;         /* Archivo width: 100% normal, up to 125% wide */
   --heading-case: none;          /* H1 and H2: none | uppercase */
   --heading-tracking: -0.015em;   /* letter spacing for headings */
@@ -43,7 +46,7 @@
   --text-lg:   clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
   --text-h3:   clamp(1.2rem, 1.1rem + 0.4vw, 1.375rem);
   --text-h2:   clamp(1.6rem, 1.35rem + 1vw, 2.25rem);
-  --text-h1:   clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --text-h1:   clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
   --line-height: 1.6;
   --line-height-tight: 1.15;
 
@@ -60,7 +63,8 @@
   /* ---- Layout ----------------------------------------------------------- */
   --container: 1400px;
   --text-width: 68ch;            /* max line length for reading */
-  --radius: 0px;                  /* corner rounding: 0 = square */
+  --radius: 0px;                 /* corner rounding: 0 = square */
+  --btn-radius: 999px;           /* buttons: 999px = pill, 0 = square */
   --rule-width: 64px;            /* red line under H2 */
   --rule-height: 4px;
   --shadow: 0 1px 2px rgb(0 48 91 / 6%), 0 8px 24px rgb(0 48 91 / 8%);
