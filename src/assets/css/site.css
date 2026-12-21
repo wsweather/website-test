@@ -447,3 +447,6 @@ p { margin: 0 0 var(--space-2); text-wrap: pretty; }
 .iso-body dl div { display: flex; justify-content: space-between; border-top: 1px solid var(--color-line); padding-top: .25em; }
 .iso-body dt { color: var(--color-text-muted); }
 .iso-body dd { margin: 0; font-weight: 600; color: var(--color-heading); }
+.people--wide { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1000px) { .people--wide { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .people--wide { grid-template-columns: 1fr; } }
