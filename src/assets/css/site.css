@@ -713,3 +713,5 @@ main > .section:last-child { padding-bottom: var(--section-space); }
 .home-hero .chip--dark { margin-bottom: var(--space-2); }
 .home-wave { height: clamp(140px, 18vh, 200px); }
 @media (max-width: 600px) { .home-wave { display: none; } .home-hero { padding-block: var(--space-4); } }
+/* Page background: plain steel, no light grid */
+body { background: var(--color-bg); }
