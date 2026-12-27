@@ -92,7 +92,7 @@ function header(current) {
   return `<header class="site-header">
   <div class="container header-bar">
     <a class="logo" href="${href("")}" aria-label="Vibrol home">
-      <img src="${BASE}/assets/img/brand/vibrol-logo.svg" alt="Vibrol - Vibration in Control" width="150" height="46">
+      <img src="${BASE}/assets/img/brand/vibrol-logo-white.svg" alt="Vibrol - Vibration in Control" width="150" height="46">
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
@@ -111,7 +111,7 @@ function footer() {
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a class="footer-logo" href="${href("")}"><img src="${BASE}/assets/img/brand/vibrol-logo.svg" alt="Vibrol" width="150" height="46" loading="lazy"></a>
+        <a class="footer-logo" href="${href("")}"><img src="${BASE}/assets/img/brand/vibrol-logo-white.svg" alt="Vibrol" width="150" height="46" loading="lazy"></a>
         <p>Vibration, noise and shock control since 2015.</p>
         <ul>
           <li>Certified ISO 9001:2015</li>
@@ -187,7 +187,18 @@ function page(p) {
   });
   const crumbHtml = trail.length ? `<nav class="crumbs container" aria-label="Breadcrumb"><ol>${trail.map((c, i) =>
     i === trail.length - 1 ? `<li aria-current="page">${esc(c.label)}</li>` : `<li><a href="${href(c.slug)}">${esc(c.label)}</a></li>`).join("")}</ol></nav>` : "";
-  const body = p.body.replaceAll("{{base}}", BASE);
+  let body = p.body.replaceAll("{{base}}", BASE);
+  // Breadcrumbs sit inside the blue hero band when the page has one
+  let crumbsOutside = crumbHtml;
+  const heroAt = body.search(/<section class="hero[ "]/);
+  if (crumbHtml && heroAt !== -1) {
+    const c = body.indexOf('<div class="container">', heroAt);
+    if (c !== -1) {
+      const at = c + '<div class="container">'.length;
+      body = body.slice(0, at) + "\n    " + crumbHtml.replace('class="crumbs container"', 'class="crumbs"') + body.slice(at);
+      crumbsOutside = "";
+    }
+  }
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -218,7 +229,7 @@ ${p.image ? `<meta property="og:image" content="${site.url}${p.image}">` : ""}
 ${TEST ? '<div class="test-banner">Test version - not the live Vibrol website</div>' : ""}
 ${header(p.slug)}
 <main id="main">
-${crumbHtml}
+${crumbsOutside}
 ${body.trim()}
 </main>
 ${footer()}
