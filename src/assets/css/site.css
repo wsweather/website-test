@@ -715,3 +715,5 @@ main > .section:last-child { padding-bottom: var(--section-space); }
 @media (max-width: 600px) { .home-wave { display: none; } .home-hero { padding-block: var(--space-4); } }
 /* Page background: plain steel, no light grid */
 body { background: var(--color-bg); }
+/* No grid anywhere: plain Vibrol Blue bands */
+.hero, .cta-panel, .figures, .contact-strip, .site-footer { background: var(--color-primary); }
